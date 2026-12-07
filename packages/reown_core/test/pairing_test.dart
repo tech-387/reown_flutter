@@ -376,7 +376,7 @@ void main() {
                 (e) =>
                     e is ReownCoreError &&
                     e.message ==
-                        'Unsupported wc_ method. The following methods are not registered: wc_sessionPropose, wc_authBatchRequest.',
+                        'Unsupported method. The following methods are not registered: wc_sessionPropose, wc_authBatchRequest.',
               ),
             ),
           );
@@ -393,7 +393,7 @@ void main() {
                 (e) =>
                     e is ReownCoreError &&
                     e.message ==
-                        'Unsupported wc_ method. The following methods are not registered: wc_authBatchRequest.',
+                        'Unsupported method. The following methods are not registered: wc_authBatchRequest.',
               ),
             ),
           );
@@ -410,7 +410,7 @@ void main() {
           //       (e) =>
           //           e is ReownCoreError &&
           //           e.message ==
-          //               'Unsupported wc_ method. The following methods are not registered: wc_authBatchRequest.',
+          //               'Unsupported method. The following methods are not registered: wc_authBatchRequest.',
           //     ),
           //   ),
           // );

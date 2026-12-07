@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:convert/convert.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:pointycastle/export.dart';
+import 'package:pointycastle/ecc/curves/prime256v1.dart';
 
 part 'jwk.freezed.dart';
 part 'jwk.g.dart';
@@ -39,7 +39,7 @@ extension JWKExtension on JWK {
     final xBigInt = BigInt.parse(hex.encode(xBytes), radix: 16);
     final yBigInt = BigInt.parse(hex.encode(yBytes), radix: 16);
 
-    final ecDomain = ECDomainParameters('prime256v1');
+    final ecDomain = ECCurve_prime256v1();
     final ecPoint = ecDomain.curve.createPoint(xBigInt, yBigInt);
 
     return ecPoint.getEncoded(false); // uncompressed format (starts with 0x04)

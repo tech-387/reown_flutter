@@ -26,15 +26,3 @@ export 'i_sign_client.dart';
 export 'sign_client.dart';
 export 'i_sign_engine.dart';
 export 'sign_engine.dart';
-
-export 'package:wallet/wallet.dart'
-    show
-        Address,
-        BlockInformation,
-        BlockNumber,
-        EtherAmount,
-        EtherUnit,
-        EthereumAddress,
-        SyncInformation;
-export 'package:web3dart/web3dart.dart';
-export 'package:web3dart/json_rpc.dart';

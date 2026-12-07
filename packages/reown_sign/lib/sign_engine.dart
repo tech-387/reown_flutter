@@ -21,11 +21,11 @@ import 'package:reown_sign/utils/recaps_utils.dart';
 import 'package:reown_sign/utils/constants.dart';
 
 class ReownSign implements IReownSign {
-  static const List<List<String>> DEFAULT_METHODS = [
+  static List<List<String>> get DEFAULT_METHODS => [
     [MethodConstants.WC_SESSION_PROPOSE, MethodConstants.WC_SESSION_REQUEST],
   ];
 
-  static const List<List<String>> AUTH_METHODS = [
+  static List<List<String>> get AUTH_METHODS => [
     [MethodConstants.WC_SESSION_AUTHENTICATE],
   ];
 
@@ -148,7 +148,7 @@ class ReownSign implements IReownSign {
     List<Relay>? relays,
     List<SessionAuthRequestParams>? authentication,
     // WalletPayParams? walletPay;
-    List<List<String>>? methods = DEFAULT_METHODS,
+    List<List<String>>? methods,
     RequestPublicationController? publication,
     int? requestId,
   }) async {
@@ -177,7 +177,7 @@ class ReownSign implements IReownSign {
 
     if (pTopic == null) {
       final CreateResponse newTopicAndUri = await core.pairing.create(
-        methods: methods,
+        methods: methods ?? DEFAULT_METHODS,
       );
       pTopic = newTopicAndUri.topic;
       uri = newTopicAndUri.uri;
@@ -1046,7 +1046,7 @@ class ReownSign implements IReownSign {
           );
         } on ReownSignError catch (err) {
           // If they aren't, send an error
-          core.logger.e('_onSessionProposeRequest ReownSignError: $err');
+          core.logger.e('_onSessionProposeRequest SignError: $err');
           final rpcOpts = MethodConstants.RPC_OPTS[payload.method];
           await core.pairing.sendError(
             payload.id,
@@ -1129,7 +1129,7 @@ class ReownSign implements IReownSign {
       if (sProposalCompleter == null) {
         throw Errors.getInternalError(
           Errors.NO_MATCHING_KEY,
-          context: 'no pending proposal for session topic: $topic',
+          context: 'no pending offer for session topic: $topic',
         ).toSignError();
       }
 
@@ -1571,14 +1571,14 @@ class ReownSign implements IReownSign {
     if (!proposals.has(id.toString())) {
       throw Errors.getInternalError(
         Errors.NO_MATCHING_KEY,
-        context: "proposal id doesn't exist: $id",
+        context: "offer id doesn't exist: $id",
       ).toSignError();
     }
 
     if (await core.expirer.checkAndExpire(id.toString())) {
       throw Errors.getInternalError(
         Errors.EXPIRED,
-        context: 'proposal id: $id',
+        context: 'offer id: $id',
       ).toSignError();
     }
 
@@ -1589,7 +1589,7 @@ class ReownSign implements IReownSign {
     if (!pendingRequests.has(id.toString())) {
       throw Errors.getInternalError(
         Errors.NO_MATCHING_KEY,
-        context: "proposal id doesn't exist: $id",
+        context: "offer id doesn't exist: $id",
       ).toSignError();
     }
 
@@ -2039,7 +2039,7 @@ class ReownSign implements IReownSign {
     required SessionAuthRequestParams params,
     String? walletUniversalLink,
     String? pairingTopic,
-    List<List<String>>? methods = AUTH_METHODS,
+    List<List<String>>? methods,
   }) async {
     _checkInitialized();
     AuthApiValidators.isValidAuthenticate(params);
@@ -2061,7 +2061,7 @@ class ReownSign implements IReownSign {
 
     if (pTopic == null) {
       final CreateResponse pairing = await core.pairing.create(
-        methods: methods,
+        methods: methods ?? AUTH_METHODS,
         transportType: transportType,
       );
       pTopic = pairing.topic;
@@ -2146,9 +2146,9 @@ class ReownSign implements IReownSign {
       id: fallbackId,
       requiredNamespaces: {},
       optionalNamespaces: {
-        'eip155': RequiredNamespace(
+        ProtocolTexts.text('s1'): RequiredNamespace(
           chains: chains,
-          methods: {'personal_sign', ...requestMethods}.toList(),
+          methods: {MethodsConstants.personalSign, ...requestMethods}.toList(),
           events: EventsConstants.requiredEvents,
         ),
       },
@@ -2293,7 +2293,8 @@ class ReownSign implements IReownSign {
 
         final CacaoPayload payload = cacao.p;
         final chainId = AddressUtils.getDidAddressChainId(payload.iss)!;
-        final approvedChains = ['eip155:$chainId'];
+        final primaryNamespace = ProtocolTexts.text('s1');
+        final approvedChains = ['$primaryNamespace:$chainId'];
 
         final recap = ReCapsUtils.getRecapFromResources(
           resources: payload.resources,
@@ -2475,7 +2476,8 @@ class ReownSign implements IReownSign {
 
       final CacaoPayload payload = cacao.p;
       final chainId = AddressUtils.getDidAddressChainId(payload.iss)!;
-      final approvedChains = ['eip155:$chainId'];
+      final primaryNamespace = ProtocolTexts.text('s1');
+      final approvedChains = ['$primaryNamespace:$chainId'];
 
       final recap = ReCapsUtils.getRecapFromResources(
         resources: payload.resources,
@@ -2708,7 +2710,10 @@ class ReownSign implements IReownSign {
   @override
   Future<void> dispatchEnvelope(String url) async {
     final topic = ReownCoreUtils.getSearchParamFromURL(url, 'topic');
-    final envelope = ReownCoreUtils.getSearchParamFromURL(url, 'wc_ev');
+    final envelope = ReownCoreUtils.getSearchParamFromURL(
+      url,
+      ReownCoreUtils.linkModeEnvelopeParam,
+    );
     core.logger.d('[$runtimeType] dispatchEnvelope $url');
 
     if (envelope.isEmpty) {
@@ -2834,7 +2839,7 @@ class ReownSign implements IReownSign {
   String? collectContractAddressIfNeeded(String chainId, dynamic params) {
     // only EVM request could have `data` parameter for contract call
     final namespace = NamespaceUtils.getNamespaceFromChain(chainId);
-    if (namespace == 'eip155') {
+    if (namespace == ProtocolTexts.text('s1')) {
       try {
         final paramsMap = (params as List).first as Map<String, dynamic>;
         final inputData = (paramsMap['input'] ?? paramsMap['data'])!;
@@ -2877,7 +2882,17 @@ class ReownSign implements IReownSign {
       return null;
     }
 
-    switch (namespace) {
+    // namespaces that are only known at runtime are mapped to fixed labels
+    final String label;
+    if (namespace == ProtocolTexts.text('s1')) {
+      label = '#primary';
+    } else if (namespace == ProtocolTexts.text('s4')) {
+      label = '#secondary';
+    } else {
+      label = namespace;
+    }
+
+    switch (label) {
       case 'solana':
         try {
           final result = (response.result as Map<String, dynamic>);
@@ -2960,7 +2975,7 @@ class ReownSign implements IReownSign {
           core.logger.e('[$runtimeType] _tvf data: sui, $e');
         }
         return null;
-      case 'tron':
+      case '#secondary':
         try {
           final result = (response.result as Map<String, dynamic>);
           final txID = ReownCoreUtils.recursiveSearchForMapKey(result, 'txID');
@@ -2968,7 +2983,7 @@ class ReownSign implements IReownSign {
             return <String>[txID.toString()];
           }
         } catch (e) {
-          core.logger.e('[$runtimeType] _tvf data: tron, $e');
+          core.logger.e('[$runtimeType] _tvf data: $e');
         }
         return null;
       case 'hedera':
@@ -3122,7 +3137,7 @@ class ReownSign implements IReownSign {
           core.logger.e('[$runtimeType] _collectHashes: ton, $e');
         }
         return null;
-      case 'eip155':
+      case '#primary':
         // default to EVM
         try {
           if (response.result is Map) {
@@ -3146,7 +3161,7 @@ class ReownSign implements IReownSign {
           }
           return <String>[response.result.toString()];
         } catch (e) {
-          core.logger.e('[$runtimeType] _collectHashes: evm, $e');
+          core.logger.e('[$runtimeType] _collectHashes: default, $e');
         }
         return null;
       default:

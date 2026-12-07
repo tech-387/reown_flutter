@@ -1,9 +1,3 @@
-import 'dart:typed_data';
-
-import 'package:convert/convert.dart';
-import 'package:wallet/wallet.dart';
-import 'package:web3dart/web3dart.dart';
-
 import 'package:reown_core/reown_core.dart';
 import 'package:reown_sign/models/basic_models.dart';
 
@@ -16,65 +10,7 @@ extension UriExtension on String {
   Uri get toLinkMode => Uri.parse(Uri.decodeFull(this));
 }
 
-extension TransactionExtension on Transaction {
-  Map<String, dynamic> toJson() {
-    return {
-      if (from != null) 'from': from!.eip55With0x,
-      if (to != null) 'to': to!.eip55With0x,
-      if (maxGas != null) 'gas': '0x${maxGas!.toRadixString(16)}',
-      if (gasPrice != null)
-        'gasPrice': '0x${gasPrice!.getInWei.toRadixString(16)}',
-      if (value != null) 'value': '0x${value!.getInWei.toRadixString(16)}',
-      if (data != null) 'data': bytesToHex(data!, include0x: true),
-      if (nonce != null) 'nonce': nonce,
-      if (maxFeePerGas != null)
-        'maxFeePerGas': '0x${maxFeePerGas!.getInWei.toRadixString(16)}',
-      if (maxPriorityFeePerGas != null)
-        'maxPriorityFeePerGas':
-            '0x${maxPriorityFeePerGas!.getInWei.toRadixString(16)}',
-    };
-  }
-}
-
-extension TransactionExtension2 on Map<String, dynamic> {
-  Transaction toTransaction() {
-    return Transaction(
-      from: EthereumAddress.fromHex(this['from']),
-      to: EthereumAddress.fromHex(this['to']),
-      value: (this['value'] as String?)?.toEthereAmount(),
-      gasPrice: (this['gasPrice'] as String?)?.toEthereAmount(),
-      maxFeePerGas: (this['maxFeePerGas'] as String?)?.toEthereAmount(),
-      maxPriorityFeePerGas: (this['maxPriorityFeePerGas'] as String?)
-          ?.toEthereAmount(),
-      maxGas: (this['maxGas'] as String?)?.toIntFromHex(),
-      nonce: (this['nonce'] as String?)?.toIntFromHex(),
-      data: _parseTransactionData(this['input'] ?? this['data']),
-    );
-  }
-}
-
-Uint8List? _parseTransactionData(dynamic data) {
-  if (data != null && data != '0x') {
-    if (data.startsWith('0x')) {
-      return Uint8List.fromList(hex.decode(data.substring(2)));
-    }
-    return Uint8List.fromList(hex.decode(data));
-  }
-  return null;
-}
-
-extension EtheraAmountExtension on String? {
-  EtherAmount? toEthereAmount() {
-    if (this != null) {
-      final hexValue = this!.replaceFirst('0x', '');
-      return EtherAmount.fromBigInt(
-        EtherUnit.wei,
-        BigInt.parse(hexValue, radix: 16),
-      );
-    }
-    return null;
-  }
-
+extension HexStringExtension on String? {
   int? toIntFromHex() {
     if (this != null) {
       final hexValue = this!.replaceFirst('0x', '');

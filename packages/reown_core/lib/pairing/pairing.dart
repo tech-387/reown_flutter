@@ -24,6 +24,7 @@ import 'package:reown_core/models/basic_models.dart';
 import 'package:reown_core/utils/constants.dart';
 import 'package:reown_core/utils/errors.dart';
 import 'package:reown_core/utils/method_constants.dart';
+import 'package:reown_core/utils/protocol_texts.dart';
 
 class PendingRequestResponse {
   Completer completer;
@@ -166,7 +167,7 @@ class Pairing implements IPairing {
     if (parsedUri.version != URIVersion.v2) {
       throw Errors.getInternalError(
         Errors.MISSING_OR_INVALID,
-        context: 'URI is not WalletConnect version 2 URI',
+        context: 'URI is not a version 2 pairing URI',
       );
     }
 
@@ -552,7 +553,7 @@ class Pairing implements IPairing {
 
     final payload = {
       'pairingTopic': topic,
-      'sessionProposal': proposeSessionMessage,
+      ProtocolTexts.text('c27'): proposeSessionMessage,
     };
 
     // ttl and tag are not required on Sign 2.5 methods, it's assigned relay-side
@@ -746,7 +747,7 @@ class Pairing implements IPairing {
     final payload = {
       'sessionTopic': sessionTopic,
       'pairingTopic': pairingTopic,
-      'sessionProposalResponse': pairingResponseMessage,
+      ProtocolTexts.text('c28'): pairingResponseMessage,
       'sessionSettlementRequest': sessionSettlementRequestMessage,
       if (approvedChains != null) 'approvedChains': approvedChains,
       if (approvedMethods != null) 'approvedMethods': approvedMethods,

@@ -320,7 +320,7 @@ int get hashCode => Object.hash(runtimeType,id,params);
 
 @override
 String toString() {
-  return 'SessionProposal(id: $id, params: $params)';
+  return 'SessionOffer(id: $id, params: $params)';
 }
 
 
@@ -524,7 +524,7 @@ int get hashCode => Object.hash(runtimeType,id,params);
 
 @override
 String toString() {
-  return 'SessionProposal(id: $id, params: $params)';
+  return 'SessionOffer(id: $id, params: $params)';
 }
 
 
@@ -598,7 +598,7 @@ int get hashCode => Object.hash(runtimeType,id,expiry,const DeepCollectionEquali
 
 @override
 String toString() {
-  return 'ProposalData(id: $id, expiry: $expiry, relays: $relays, proposer: $proposer, requiredNamespaces: $requiredNamespaces, optionalNamespaces: $optionalNamespaces, pairingTopic: $pairingTopic, sessionProperties: $sessionProperties, generatedNamespaces: $generatedNamespaces, requests: $requests)';
+  return 'OfferData(id: $id, expiry: $expiry, relays: $relays, proposer: $proposer, requiredNamespaces: $requiredNamespaces, optionalNamespaces: $optionalNamespaces, pairingTopic: $pairingTopic, sessionProperties: $sessionProperties, generatedNamespaces: $generatedNamespaces, requests: $requests)';
 }
 
 
@@ -864,7 +864,7 @@ int get hashCode => Object.hash(runtimeType,id,expiry,const DeepCollectionEquali
 
 @override
 String toString() {
-  return 'ProposalData(id: $id, expiry: $expiry, relays: $relays, proposer: $proposer, requiredNamespaces: $requiredNamespaces, optionalNamespaces: $optionalNamespaces, pairingTopic: $pairingTopic, sessionProperties: $sessionProperties, generatedNamespaces: $generatedNamespaces, requests: $requests)';
+  return 'OfferData(id: $id, expiry: $expiry, relays: $relays, proposer: $proposer, requiredNamespaces: $requiredNamespaces, optionalNamespaces: $optionalNamespaces, pairingTopic: $pairingTopic, sessionProperties: $sessionProperties, generatedNamespaces: $generatedNamespaces, requests: $requests)';
 }
 
 
@@ -958,7 +958,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'ProposalRequests(authentication: $authentication)';
+  return 'OfferRequests(authentication: $authentication)';
 }
 
 
@@ -1159,7 +1159,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'ProposalRequests(authentication: $authentication)';
+  return 'OfferRequests(authentication: $authentication)';
 }
 
 
@@ -1223,7 +1223,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'ProposalRequestsResponses(authentication: $authentication)';
+  return 'OfferRequestsResponses(authentication: $authentication)';
 }
 
 
@@ -1424,7 +1424,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'ProposalRequestsResponses(authentication: $authentication)';
+  return 'OfferRequestsResponses(authentication: $authentication)';
 }
 
 

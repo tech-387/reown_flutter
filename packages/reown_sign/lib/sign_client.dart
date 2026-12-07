@@ -8,7 +8,7 @@ class ReownSignClient implements IReownSignClient {
   bool _initialized = false;
 
   @override
-  final String protocol = 'wc';
+  final String protocol = ReownConstants.CORE_PROTOCOL;
   @override
   final int version = 2;
 
@@ -52,7 +52,7 @@ class ReownSignClient implements IReownSignClient {
 
   static Future<ReownSignClient> createInstance({
     required String projectId,
-    String relayUrl = ReownConstants.DEFAULT_RELAY_URL,
+    String? relayUrl,
     required PairingMetadata metadata,
     bool memoryStore = false,
     LogLevel logLevel = LogLevel.nothing,
@@ -152,7 +152,7 @@ class ReownSignClient implements IReownSignClient {
     String? pairingTopic,
     List<Relay>? relays,
     List<SessionAuthRequestParams>? authentication,
-    List<List<String>>? methods = ReownSign.DEFAULT_METHODS,
+    List<List<String>>? methods,
     RequestPublicationController? publication,
     int? requestId,
   }) async {
@@ -443,9 +443,7 @@ class ReownSignClient implements IReownSignClient {
     required SessionAuthRequestParams params,
     String? walletUniversalLink,
     String? pairingTopic,
-    List<List<String>>? methods = const [
-      [MethodConstants.WC_SESSION_AUTHENTICATE],
-    ],
+    List<List<String>>? methods,
   }) {
     try {
       return engine.authenticate(

@@ -24,7 +24,9 @@ class ReCapsUtils {
 
     try {
       // methods are only available for eip155 as per the current implementation
-      final resource = decodedRecap['att']?['eip155'] as Map<String, dynamic>?;
+      final primaryNamespace = ProtocolTexts.text('s1');
+      final resource =
+          decodedRecap['att']?[primaryNamespace] as Map<String, dynamic>?;
       if (resource == null) return [];
 
       return resource.keys.map((k) => k.split('/').last).toList();
@@ -153,7 +155,8 @@ class ReCapsUtils {
     final jsonRecap = jsonEncode(recap);
     final bytes = utf8.encode(jsonRecap).toList();
     // remove the padding from the base64 string as per recap spec
-    return 'urn:recap:${base64.encode(bytes).replaceAll('=', '')}';
+    final encoded = base64.encode(bytes).replaceAll('=', '');
+    return 'urn:recap:$encoded';
   }
 
   static Map<String, dynamic> createRecap(

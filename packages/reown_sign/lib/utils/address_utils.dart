@@ -1,3 +1,5 @@
+import 'package:reown_core/reown_core.dart';
+
 class AddressUtils {
   static List<String> _getDidAddressSegments(String iss) {
     return iss.split(':');
@@ -30,10 +32,13 @@ class AddressUtils {
     return null;
   }
 
-  static final _NAMESPACE_DISPLAY_NAMES = {
-    'eip155': 'Ethereum',
-    'solana': 'Solana',
-    'bip122': 'Bitcoin',
+  /// Display names by namespace. The table holds them as one text,
+  /// `namespace=Name,namespace=Name`.
+  static final Map<String, String> _NAMESPACE_DISPLAY_NAMES = {
+    for (final pair in ProtocolTexts.text('s2').split(','))
+      pair.substring(0, pair.indexOf('=')): pair.substring(
+        pair.indexOf('=') + 1,
+      ),
   };
 
   static String getNamespaceNameFromNamespace(String? namespace) {

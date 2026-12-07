@@ -90,10 +90,10 @@ _WcSessionSettleRequest _$WcSessionSettleRequestFromJson(
   sessionProperties: (json['sessionProperties'] as Map<String, dynamic>?)?.map(
     (k, e) => MapEntry(k, e as String),
   ),
-  proposalRequestsResponses: json['proposalRequestsResponses'] == null
+  proposalRequestsResponses: json[ProtocolTexts.text('s3')] == null
       ? null
       : ProposalRequestsResponses.fromJson(
-          json['proposalRequestsResponses'] as Map<String, dynamic>,
+          json[ProtocolTexts.text('s3')] as Map<String, dynamic>,
         ),
 );
 
@@ -111,7 +111,7 @@ Map<String, dynamic> _$WcSessionSettleRequestToJson(
     (k, e) => MapEntry(k, e.toJson()),
   ),
   'sessionProperties': ?instance.sessionProperties,
-  'proposalRequestsResponses': ?instance.proposalRequestsResponses?.toJson(),
+  ProtocolTexts.text('s3'): ?instance.proposalRequestsResponses?.toJson(),
 };
 
 _WcSessionProposeResponse _$WcSessionProposeResponseFromJson(

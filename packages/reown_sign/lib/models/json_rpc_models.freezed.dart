@@ -37,7 +37,7 @@ int get hashCode => Object.hash(runtimeType,code,message);
 
 @override
 String toString() {
-  return 'WcPairingDeleteRequest(code: $code, message: $message)';
+  return 'PairingDeleteRequest(code: $code, message: $message)';
 }
 
 
@@ -232,7 +232,7 @@ int get hashCode => Object.hash(runtimeType,code,message);
 
 @override
 String toString() {
-  return 'WcPairingDeleteRequest(code: $code, message: $message)';
+  return 'PairingDeleteRequest(code: $code, message: $message)';
 }
 
 
@@ -297,7 +297,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'WcPairingPingRequest(data: $data)';
+  return 'PairingPingRequest(data: $data)';
 }
 
 
@@ -496,7 +496,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'WcPairingPingRequest(data: $data)';
+  return 'PairingPingRequest(data: $data)';
 }
 
 
@@ -560,7 +560,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'WcSessionProposeRequest(relays: $relays, requiredNamespaces: $requiredNamespaces, optionalNamespaces: $optionalNamespaces, sessionProperties: $sessionProperties, proposer: $proposer, requests: $requests)';
+  return 'SessionProposeRequest(relays: $relays, requiredNamespaces: $requiredNamespaces, optionalNamespaces: $optionalNamespaces, sessionProperties: $sessionProperties, proposer: $proposer, requests: $requests)';
 }
 
 
@@ -812,7 +812,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'WcSessionProposeRequest(relays: $relays, requiredNamespaces: $requiredNamespaces, optionalNamespaces: $optionalNamespaces, sessionProperties: $sessionProperties, proposer: $proposer, requests: $requests)';
+  return 'SessionProposeRequest(relays: $relays, requiredNamespaces: $requiredNamespaces, optionalNamespaces: $optionalNamespaces, sessionProperties: $sessionProperties, proposer: $proposer, requests: $requests)';
 }
 
 
@@ -902,7 +902,8 @@ int get hashCode => Object.hash(runtimeType,relay,const DeepCollectionEquality()
 
 @override
 String toString() {
-  return 'WcSessionSettleRequest(relay: $relay, namespaces: $namespaces, expiry: $expiry, controller: $controller, requiredNamespaces: $requiredNamespaces, optionalNamespaces: $optionalNamespaces, sessionProperties: $sessionProperties, proposalRequestsResponses: $proposalRequestsResponses)';
+  final offerResponses = proposalRequestsResponses;
+  return 'SessionSettleRequest(relay: $relay, namespaces: $namespaces, expiry: $expiry, controller: $controller, requiredNamespaces: $requiredNamespaces, optionalNamespaces: $optionalNamespaces, sessionProperties: $sessionProperties, offerRequestsResponses: $offerResponses)';
 }
 
 
@@ -1160,7 +1161,8 @@ int get hashCode => Object.hash(runtimeType,relay,const DeepCollectionEquality()
 
 @override
 String toString() {
-  return 'WcSessionSettleRequest(relay: $relay, namespaces: $namespaces, expiry: $expiry, controller: $controller, requiredNamespaces: $requiredNamespaces, optionalNamespaces: $optionalNamespaces, sessionProperties: $sessionProperties, proposalRequestsResponses: $proposalRequestsResponses)';
+  final offerResponses = proposalRequestsResponses;
+  return 'SessionSettleRequest(relay: $relay, namespaces: $namespaces, expiry: $expiry, controller: $controller, requiredNamespaces: $requiredNamespaces, optionalNamespaces: $optionalNamespaces, sessionProperties: $sessionProperties, offerRequestsResponses: $offerResponses)';
 }
 
 
@@ -1252,7 +1254,7 @@ int get hashCode => Object.hash(runtimeType,relay,responderPublicKey);
 
 @override
 String toString() {
-  return 'WcSessionProposeResponse(relay: $relay, responderPublicKey: $responderPublicKey)';
+  return 'SessionProposeResponse(relay: $relay, responderPublicKey: $responderPublicKey)';
 }
 
 
@@ -1447,7 +1449,7 @@ int get hashCode => Object.hash(runtimeType,relay,responderPublicKey);
 
 @override
 String toString() {
-  return 'WcSessionProposeResponse(relay: $relay, responderPublicKey: $responderPublicKey)';
+  return 'SessionProposeResponse(relay: $relay, responderPublicKey: $responderPublicKey)';
 }
 
 
@@ -1512,7 +1514,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'WcSessionUpdateRequest(namespaces: $namespaces)';
+  return 'SessionUpdateRequest(namespaces: $namespaces)';
 }
 
 
@@ -1711,7 +1713,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'WcSessionUpdateRequest(namespaces: $namespaces)';
+  return 'SessionUpdateRequest(namespaces: $namespaces)';
 }
 
 
@@ -1775,7 +1777,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'WcSessionExtendRequest(data: $data)';
+  return 'SessionExtendRequest(data: $data)';
 }
 
 
@@ -1976,7 +1978,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'WcSessionExtendRequest(data: $data)';
+  return 'SessionExtendRequest(data: $data)';
 }
 
 
@@ -2040,7 +2042,7 @@ int get hashCode => Object.hash(runtimeType,code,message,data);
 
 @override
 String toString() {
-  return 'WcSessionDeleteRequest(code: $code, message: $message, data: $data)';
+  return 'SessionDeleteRequest(code: $code, message: $message, data: $data)';
 }
 
 
@@ -2237,7 +2239,7 @@ int get hashCode => Object.hash(runtimeType,code,message,data);
 
 @override
 String toString() {
-  return 'WcSessionDeleteRequest(code: $code, message: $message, data: $data)';
+  return 'SessionDeleteRequest(code: $code, message: $message, data: $data)';
 }
 
 
@@ -2303,7 +2305,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'WcSessionPingRequest(data: $data)';
+  return 'SessionPingRequest(data: $data)';
 }
 
 
@@ -2504,7 +2506,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'WcSessionPingRequest(data: $data)';
+  return 'SessionPingRequest(data: $data)';
 }
 
 
@@ -2568,7 +2570,7 @@ int get hashCode => Object.hash(runtimeType,chainId,request);
 
 @override
 String toString() {
-  return 'WcSessionRequestRequest(chainId: $chainId, request: $request)';
+  return 'SessionRequestRequest(chainId: $chainId, request: $request)';
 }
 
 
@@ -2772,7 +2774,7 @@ int get hashCode => Object.hash(runtimeType,chainId,request);
 
 @override
 String toString() {
-  return 'WcSessionRequestRequest(chainId: $chainId, request: $request)';
+  return 'SessionRequestRequest(chainId: $chainId, request: $request)';
 }
 
 
@@ -2846,7 +2848,7 @@ int get hashCode => Object.hash(runtimeType,chainId,event);
 
 @override
 String toString() {
-  return 'WcSessionEventRequest(chainId: $chainId, event: $event)';
+  return 'SessionEventRequest(chainId: $chainId, event: $event)';
 }
 
 
@@ -3050,7 +3052,7 @@ int get hashCode => Object.hash(runtimeType,chainId,event);
 
 @override
 String toString() {
-  return 'WcSessionEventRequest(chainId: $chainId, event: $event)';
+  return 'SessionEventRequest(chainId: $chainId, event: $event)';
 }
 
 
@@ -3124,7 +3126,7 @@ int get hashCode => Object.hash(runtimeType,authPayload,requester,expiryTimestam
 
 @override
 String toString() {
-  return 'WcSessionAuthRequestParams(authPayload: $authPayload, requester: $requester, expiryTimestamp: $expiryTimestamp)';
+  return 'SessionAuthRequestParams(authPayload: $authPayload, requester: $requester, expiryTimestamp: $expiryTimestamp)';
 }
 
 
@@ -3339,7 +3341,7 @@ int get hashCode => Object.hash(runtimeType,authPayload,requester,expiryTimestam
 
 @override
 String toString() {
-  return 'WcSessionAuthRequestParams(authPayload: $authPayload, requester: $requester, expiryTimestamp: $expiryTimestamp)';
+  return 'SessionAuthRequestParams(authPayload: $authPayload, requester: $requester, expiryTimestamp: $expiryTimestamp)';
 }
 
 
@@ -3423,7 +3425,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'WcSessionAuthRequestResult(cacaos: $cacaos, responder: $responder)';
+  return 'SessionAuthRequestResult(cacaos: $cacaos, responder: $responder)';
 }
 
 
@@ -3633,7 +3635,7 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'WcSessionAuthRequestResult(cacaos: $cacaos, responder: $responder)';
+  return 'SessionAuthRequestResult(cacaos: $cacaos, responder: $responder)';
 }
 
 

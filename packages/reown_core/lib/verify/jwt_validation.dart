@@ -3,7 +3,12 @@
 import 'dart:convert';
 import 'package:convert/convert.dart';
 import 'dart:typed_data';
-import 'package:pointycastle/export.dart';
+import 'package:pointycastle/digests/sha256.dart';
+import 'package:pointycastle/ecc/api.dart';
+import 'package:pointycastle/ecc/curves/prime256v1.dart';
+import 'package:pointycastle/macs/hmac.dart';
+import 'package:pointycastle/api.dart' show PublicKeyParameter;
+import 'package:pointycastle/signers/ecdsa_signer.dart';
 import 'package:reown_core/verify/models/jwk.dart';
 
 class JWTValidator {
@@ -13,7 +18,7 @@ class JWTValidator {
     final xBytes = base64Url.decode(_normalizeBase64(jwk.publicKey.x));
     final yBytes = base64Url.decode(_normalizeBase64(jwk.publicKey.y));
 
-    final ecDomain = ECDomainParameters('prime256v1');
+    final ecDomain = ECCurve_prime256v1();
     final x = BigInt.parse(hex.encode(xBytes), radix: 16);
     final y = BigInt.parse(hex.encode(yBytes), radix: 16);
 
@@ -23,6 +28,11 @@ class JWTValidator {
     final encoded = pubKeyParams.Q!.getEncoded(false); // Uncompressed point
     return hex.encode(encoded);
   }
+
+  /// The implementation for `Verify.attestationVerifier`: ES256 with the
+  /// P-256 verify key.
+  static bool verifyAttestation(String jwt, JWK key) =>
+      verifyES256JWT(jwt, key.toBytes());
 
   static bool verifyES256JWT(String jwt, Uint8List publicKeyBytes) {
     try {
@@ -46,7 +56,7 @@ class JWTValidator {
         radix: 16,
       );
 
-      final ecDomain = ECDomainParameters('prime256v1');
+      final ecDomain = ECCurve_prime256v1();
       final q = ecDomain.curve.decodePoint(publicKeyBytes)!;
       final pubKeyParams = ECPublicKey(q, ecDomain);
 

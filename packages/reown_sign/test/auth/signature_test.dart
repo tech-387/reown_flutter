@@ -1,17 +1,75 @@
 import 'dart:convert';
 
+import 'dart:typed_data';
+
 import 'package:convert/convert.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reown_sign/reown_sign.dart';
+import 'package:web3dart/web3dart.dart'
+    show keccak256, ecRecover, MsgSignature, publicKeyToAddress;
 
 import '../shared/shared_test_values.dart';
 import '../shared/engine_constants.dart';
 import '../shared/signature_constants.dart';
 
+// Signature verification is not part of the package any more: the host
+// supplies it through AuthSignature.verifier. These helpers are the test's
+// own EIP-191 verifier, built on web3dart.
+Uint8List _hashMessage(String message) {
+  return keccak256(
+    Uint8List.fromList(
+      utf8.encode(
+        ['\x19Ethereum Signed Message:\n', message.length.toString(), message]
+            .join(),
+      ),
+    ),
+  );
+}
+
+Future<bool> _testVerifier({
+  required String type,
+  required String message,
+  required String signature,
+  required String address,
+  required String chainId,
+  required String projectId,
+}) async {
+  if (type != CacaoSignature.EIP191) {
+    throw Exception('Unsupported signature type: $type');
+  }
+  final sigBytes = Uint8List.fromList(hex.decode(signature.substring(2)));
+  if (sigBytes.length != 65) {
+    throw Exception('Invalid signature length');
+  }
+  final r = BigInt.parse(hex.encode(sigBytes.sublist(0, 32)), radix: 16);
+  final s = BigInt.parse(hex.encode(sigBytes.sublist(32, 64)), radix: 16);
+  final v = sigBytes[64] < 27 ? sigBytes[64] + 27 : sigBytes[64];
+  final publicKey = ecRecover(_hashMessage(message), MsgSignature(r, s, v));
+  final recovered = '0x${hex.encode(publicKeyToAddress(publicKey))}';
+  return recovered.toLowerCase() == address.toLowerCase();
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  setUp(() => AuthSignature.verifier = _testVerifier);
+  tearDown(() => AuthSignature.verifier = null);
+
   group('AuthSignature', () {
+    test('verifySignature throws UnsupportedError without a verifier', () {
+      AuthSignature.verifier = null;
+      expect(
+        () => AuthSignature.verifySignature(
+          TEST_ADDRESS_EIP191,
+          TEST_MESSAGE_EIP191,
+          const CacaoSignature(t: CacaoSignature.EIP191, s: TEST_SIG_EIP191),
+          TEST_ETHEREUM_CHAIN,
+          TEST_PROJECT_ID,
+        ),
+        throwsUnsupportedError,
+      );
+    });
+
     test('Test EIP-191 Personal Message Hash', () {
       final messages = [
         'Hello World',
@@ -25,7 +83,7 @@ void main() {
       ];
 
       for (int i = 0; i < messages.length; i++) {
-        final hash = AuthSignature.hashMessage(messages[i]);
+        final hash = _hashMessage(messages[i]);
         expect('0x${hex.encode(hash)}', hashes[i]);
       }
     });

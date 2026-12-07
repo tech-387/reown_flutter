@@ -37,7 +37,7 @@ int get hashCode => Object.hash(runtimeType,code,message,data);
 
 @override
 String toString() {
-  return 'ReownCoreError(code: $code, message: $message, data: $data)';
+  return 'CoreError(code: $code, message: $message, data: $data)';
 }
 
 
@@ -234,7 +234,7 @@ int get hashCode => Object.hash(runtimeType,code,message,data);
 
 @override
 String toString() {
-  return 'ReownCoreError(code: $code, message: $message, data: $data)';
+  return 'CoreError(code: $code, message: $message, data: $data)';
 }
 
 

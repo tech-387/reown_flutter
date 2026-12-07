@@ -44,7 +44,7 @@ import 'package:reown_core/verify/verify_store.dart';
 
 class ReownCore implements IReownCore {
   @override
-  String get protocol => 'wc';
+  String get protocol => ReownConstants.CORE_PROTOCOL;
   @override
   String get version => '2';
 
@@ -52,10 +52,10 @@ class ReownCore implements IReownCore {
   final String projectId;
 
   @override
-  String relayUrl = ReownConstants.DEFAULT_RELAY_URL;
+  String relayUrl;
 
   @override
-  String pushUrl = ReownConstants.DEFAULT_PUSH_URL;
+  String pushUrl;
 
   @override
   late ICrypto crypto;
@@ -122,13 +122,14 @@ class ReownCore implements IReownCore {
 
   ReownCore({
     required this.projectId,
-    this.relayUrl = ReownConstants.DEFAULT_RELAY_URL,
-    this.pushUrl = ReownConstants.DEFAULT_PUSH_URL,
+    String? relayUrl,
+    String? pushUrl,
     bool memoryStore = false,
     LogLevel logLevel = LogLevel.nothing,
     IHttpClient httpClient = const HttpWrapper(),
     IWebSocketHandler? webSocketHandler,
-  }) {
+  }) : relayUrl = relayUrl ?? ReownConstants.DEFAULT_RELAY_URL,
+       pushUrl = pushUrl ?? ReownConstants.DEFAULT_PUSH_URL {
     _logLevel = logLevel;
     _logger = Logger(
       level: _logLevel.toLevel(),
@@ -201,7 +202,7 @@ class ReownCore implements IReownCore {
     );
     echo = Echo(
       core: this,
-      echoClient: EchoClient(baseUrl: pushUrl, httpClient: httpClient),
+      echoClient: EchoClient(baseUrl: this.pushUrl, httpClient: httpClient),
     );
     events = Events(
       core: this,

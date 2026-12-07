@@ -17,6 +17,7 @@ import 'package:reown_core/utils/utils.dart';
 import 'package:reown_core/models/basic_models.dart';
 import 'package:reown_core/utils/constants.dart';
 import 'package:reown_core/utils/errors.dart';
+import 'package:reown_core/utils/protocol_texts.dart';
 import 'package:reown_core/version.dart';
 
 class RelayClient implements IRelayClient, ICancellableRelayClient {
@@ -192,11 +193,11 @@ class RelayClient implements IRelayClient, ICancellableRelayClient {
     try {
       if (options.publishMethod == RelayClient.WC_PROPOSE_SESSION) {
         final topic = payload['pairingTopic'];
-        final message = payload['sessionProposal'];
+        final message = payload[ProtocolTexts.text('c27')];
         await messageTracker.recordMessageEvent(topic, message);
       } else {
         final topic = payload['sessionTopic'];
-        final message = payload['sessionProposalResponse'];
+        final message = payload[ProtocolTexts.text('c28')];
         await messageTracker.recordMessageEvent(topic, message);
       }
       final result = await _sendJsonRpcRequest(
@@ -430,11 +431,13 @@ class RelayClient implements IRelayClient, ICancellableRelayClient {
   }
 
   String _buildIRNMethod(String method) {
-    return '${ReownConstants.RELAYER_DEFAULT_PROTOCOL}_$method';
+    final protocol = ReownConstants.RELAYER_DEFAULT_PROTOCOL;
+    return '${protocol}_$method';
   }
 
   String _buildWCMethod(String method) {
-    return '${ReownConstants.RELAYER_WC_PROTOCOL}_$method';
+    final protocol = ReownConstants.RELAYER_WC_PROTOCOL;
+    return '${protocol}_$method';
   }
 
   // This method could be placed directly into pairings API but it's place here for consistency with onRelayClientMessage
@@ -579,7 +582,8 @@ class RelayClient implements IRelayClient, ICancellableRelayClient {
 
     // Sign 2.5
     if (options.skipSubscribe) {
-      final subId = '$topic${await core.crypto.getClientId()}';
+      final clientId = await core.crypto.getClientId();
+      final subId = '$topic$clientId';
       requestId = core.crypto.getUtils().hashMessage(subId);
       await topicMap.set(topic, requestId);
       pendingSubscriptions.remove(topic);

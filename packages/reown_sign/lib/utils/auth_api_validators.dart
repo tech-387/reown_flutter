@@ -119,11 +119,11 @@ class AuthApiValidators {
     }
 
     final namespace = NamespaceUtils.getNamespaceFromChain(params.chains.first);
-    if (namespace != 'eip155') {
+    if (namespace != ProtocolTexts.text('s1')) {
       throw Errors.getInternalError(
         Errors.NON_CONFORMING_NAMESPACES,
         context:
-            'authenticate() Only eip155 namespace is supported for authenticated sessions. Please use .connect() for non-eip155 chains.',
+            'authenticate() Only the primary namespace is supported for authenticated sessions. Please use .connect() for other chains.',
       ).toSignError();
     }
 

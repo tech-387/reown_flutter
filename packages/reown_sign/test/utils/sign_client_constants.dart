@@ -3,7 +3,7 @@ import 'package:reown_sign/reown_sign.dart';
 
 import '../shared/shared_test_values.dart';
 
-const TEST_RELAY_OPTIONS = {
+final TEST_RELAY_OPTIONS = {
   'protocol': ReownConstants.RELAYER_DEFAULT_PROTOCOL,
 };
 

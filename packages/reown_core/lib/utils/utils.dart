@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 import 'package:reown_core/models/basic_models.dart';
 import 'package:reown_core/relay_client/relay_client_models.dart';
 import 'package:reown_core/models/uri_parse_result.dart';
+import 'package:reown_core/utils/protocol_texts.dart';
 
 class ReownCoreUtils {
   static bool isExpired(int expiry) {
@@ -87,7 +88,7 @@ class ReownCoreUtils {
   }
 
   static String coreSdkVersion(String sdkVersion) {
-    return <String>['reown-flutter', sdkVersion].join('-');
+    return <String>[ProtocolTexts.text('c29'), sdkVersion].join('-');
   }
 
   static String formatRelayRpcUrl({
@@ -246,12 +247,16 @@ class ReownCoreUtils {
     return Uri.encodeQueryComponent(decodedUri.queryParameters[param]!);
   }
 
+  /// Name of the query parameter that carries the link mode envelope.
+  static String get linkModeEnvelopeParam => ProtocolTexts.text('c30');
+
   static String getLinkModeURL(
     String universalLink,
     String topic,
     String encodedEnvelope,
   ) {
-    return '$universalLink?wc_ev=$encodedEnvelope&topic=$topic';
+    final envelopeParam = linkModeEnvelopeParam;
+    return '$universalLink?$envelopeParam=$encodedEnvelope&topic=$topic';
   }
 
   static Future<bool> canOpenUrl(String url) async {

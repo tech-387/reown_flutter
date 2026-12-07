@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+import 'package:reown_core/utils/constants.dart';
+import 'package:reown_core/utils/protocol_texts.dart';
+
 class TVFData {
   final List<String>? rpcMethods;
   final String? chainId;
@@ -43,12 +46,12 @@ class TVFData {
   String toString() => jsonEncode(toJson());
 
   static final tvfRequestMethods = [
-    'eth_sendTransaction',
-    'eth_sendRawTransaction',
+    MethodsConstants.ethSendTransaction,
+    ProtocolTexts.text('c34'),
     'solana_signAndSendTransaction',
     'solana_signTransaction',
     'solana_signAllTransactions',
-    'wallet_sendCalls',
+    ProtocolTexts.text('c36'),
     // Cosmos
     'cosmos_signDirect',
     // 'cosmos_signAmino',
@@ -65,7 +68,7 @@ class TVFData {
     'hedera_signAndExecuteTransaction',
     'hedera_executeTransaction',
     // TRON
-    'tron_signTransaction',
+    ProtocolTexts.text('c35'),
     // XRPL
     'xrpl_signTransaction',
     'xrpl_signTransactionFor',

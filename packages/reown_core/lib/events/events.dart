@@ -42,9 +42,8 @@ class Events implements IEvents {
 
   @override
   Future<void> sendEvent(BasicCoreEvent event) async {
-    final url = Uri.parse(
-      '${ReownConstants.EVENTS_SERVER}/e',
-    ).replace(queryParameters: _params);
+    final server = ReownConstants.EVENTS_SERVER;
+    final url = Uri.parse('$server/e').replace(queryParameters: _params);
     try {
       final body = _encodeEventToSend(event);
       final response = await _httpClient.post(url, body: body);
@@ -106,9 +105,8 @@ class Events implements IEvents {
   }
 
   Future<void> _sendBatchEvents(List<String> events) async {
-    final url = Uri.parse(
-      '${ReownConstants.EVENTS_SERVER}/batch',
-    ).replace(queryParameters: _params);
+    final server = ReownConstants.EVENTS_SERVER;
+    final url = Uri.parse('$server/batch').replace(queryParameters: _params);
     try {
       final body = events.toString();
       final response = await _httpClient.post(url, body: body);

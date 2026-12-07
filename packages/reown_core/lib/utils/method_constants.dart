@@ -1,23 +1,24 @@
 import 'package:reown_core/models/json_rpc_models.dart';
 import 'package:reown_core/models/link_mode_models.dart';
 import 'package:reown_core/utils/constants.dart';
+import 'package:reown_core/utils/protocol_texts.dart';
 
 class MethodConstants {
-  static const WC_PAIRING_PING = 'wc_pairingPing';
-  static const WC_PAIRING_DELETE = 'wc_pairingDelete';
+  static String get WC_PAIRING_PING => ProtocolTexts.text('c13');
+  static String get WC_PAIRING_DELETE => ProtocolTexts.text('c14');
   static const UNREGISTERED_METHOD = 'unregistered_method';
 
-  static const WC_SESSION_PROPOSE = 'wc_sessionPropose';
-  static const WC_SESSION_SETTLE = 'wc_sessionSettle';
-  static const WC_SESSION_UPDATE = 'wc_sessionUpdate';
-  static const WC_SESSION_EXTEND = 'wc_sessionExtend';
-  static const WC_SESSION_REQUEST = 'wc_sessionRequest';
-  static const WC_SESSION_EVENT = 'wc_sessionEvent';
-  static const WC_SESSION_DELETE = 'wc_sessionDelete';
-  static const WC_SESSION_PING = 'wc_sessionPing';
-  static const WC_SESSION_AUTHENTICATE = 'wc_sessionAuthenticate';
+  static String get WC_SESSION_PROPOSE => ProtocolTexts.text('c15');
+  static String get WC_SESSION_SETTLE => ProtocolTexts.text('c16');
+  static String get WC_SESSION_UPDATE => ProtocolTexts.text('c17');
+  static String get WC_SESSION_EXTEND => ProtocolTexts.text('c18');
+  static String get WC_SESSION_REQUEST => ProtocolTexts.text('c19');
+  static String get WC_SESSION_EVENT => ProtocolTexts.text('c20');
+  static String get WC_SESSION_DELETE => ProtocolTexts.text('c21');
+  static String get WC_SESSION_PING => ProtocolTexts.text('c22');
+  static String get WC_SESSION_AUTHENTICATE => ProtocolTexts.text('c23');
 
-  static const Map<String, Map<String, RpcOptions>> RPC_OPTS = {
+  static final Map<String, Map<String, RpcOptions>> RPC_OPTS = {
     WC_PAIRING_PING: {
       'req': RpcOptions(ttl: ReownConstants.ONE_DAY, prompt: false, tag: 1000),
       'res': RpcOptions(ttl: ReownConstants.ONE_DAY, prompt: false, tag: 1001),
@@ -137,11 +138,11 @@ class MethodConstants {
   };
 
   // LINK MODE related methods, only meant to be used with Events SDK
-  static const WC_SESSION_AUTHENTICATE_LINK_MODE =
-      'wc_sessionAuthenticate_linkMode';
-  static const WC_SESSION_REQUEST_LINK_MODE = 'wc_sessionRequest_linkMode';
+  static String get WC_SESSION_AUTHENTICATE_LINK_MODE =>
+      ProtocolTexts.text('c24');
+  static String get WC_SESSION_REQUEST_LINK_MODE => ProtocolTexts.text('c25');
 
-  static const Map<String, Map<String, LinkModeOptions>> LM_OPTS = {
+  static final Map<String, Map<String, LinkModeOptions>> LM_OPTS = {
     WC_SESSION_AUTHENTICATE_LINK_MODE: {
       'req': LinkModeOptions(tag: 1122),
       'res': LinkModeOptions(tag: 1123),

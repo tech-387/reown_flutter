@@ -17,6 +17,7 @@ export 'utils/evm_utils.dart';
 export 'utils/polkadot_utils.dart';
 export 'utils/solana_utils.dart';
 export 'utils/constants.dart';
+export 'utils/protocol_texts.dart';
 export 'utils/method_constants.dart';
 export 'utils/log_level.dart';
 export 'verify/models/verify_context.dart';

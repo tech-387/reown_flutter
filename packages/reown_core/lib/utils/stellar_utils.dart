@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:pointycastle/digests/sha256.dart';
+import 'package:reown_core/utils/protocol_texts.dart';
 
 class StellarChainUtils {
   static const _pubnetPassphrase = 'Public Global Stellar Network ; September 2015';
@@ -55,13 +56,12 @@ class StellarChainUtils {
 
     final reference = (chainId ?? 'stellar:pubnet').split(':').last;
     final String passphrase;
-    switch (reference) {
-      case 'pubnet':
-        passphrase = _pubnetPassphrase;
-      case 'testnet':
-        passphrase = _testnetPassphrase;
-      default:
-        throw ArgumentError('Unknown Stellar network: $chainId');
+    if (reference == 'pubnet') {
+      passphrase = _pubnetPassphrase;
+    } else if (reference == ProtocolTexts.text('c31')) {
+      passphrase = _testnetPassphrase;
+    } else {
+      throw ArgumentError('Unknown Stellar network: $chainId');
     }
 
     final networkId = _sha256(Uint8List.fromList(utf8.encode(passphrase)));

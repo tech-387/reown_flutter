@@ -1,19 +1,21 @@
+import 'package:reown_core/utils/protocol_texts.dart';
+
 class ReownConstants {
-  static const CORE_PROTOCOL = 'wc';
+  static String get CORE_PROTOCOL => ProtocolTexts.text('c1');
   static const CORE_VERSION = 2;
   static const CORE_CONTEXT = 'core';
 
-  static const CORE_STORAGE_PREFIX =
+  static String get CORE_STORAGE_PREFIX =>
       '$CORE_PROTOCOL@$CORE_VERSION:$CORE_CONTEXT:';
 
-  static const DEFAULT_RELAY_URL = 'wss://relay.walletconnect.org';
-  static const DEFAULT_PUSH_URL = 'https://echo.walletconnect.org';
-  static const VERIFY_SERVER = 'https://verify.walletconnect.org';
-  static const EVENTS_SERVER = 'https://pulse.walletconnect.org';
-  static const TRUSTED_VERIFY_URLS = [VERIFY_SERVER];
+  static String get DEFAULT_RELAY_URL => ProtocolTexts.text('c2');
+  static String get DEFAULT_PUSH_URL => ProtocolTexts.text('c3');
+  static String get VERIFY_SERVER => ProtocolTexts.text('c4');
+  static String get EVENTS_SERVER => ProtocolTexts.text('c5');
+  static List<String> get TRUSTED_VERIFY_URLS => [VERIFY_SERVER];
 
-  static const RELAYER_DEFAULT_PROTOCOL = 'irn';
-  static const RELAYER_WC_PROTOCOL = CORE_PROTOCOL;
+  static String get RELAYER_DEFAULT_PROTOCOL => ProtocolTexts.text('c6');
+  static String get RELAYER_WC_PROTOCOL => CORE_PROTOCOL;
 
   static const THIRTY_SECONDS = 30;
   static const ONE_MINUTE = 60;
@@ -55,7 +57,7 @@ class StoreVersions {
   static const VERSION_LINKMODE = '1.0';
 
   // Sign
-  static const CONTEXT_PROPOSALS = 'proposals';
+  static String get CONTEXT_PROPOSALS => ProtocolTexts.text('c7');
   static const VERSION_PROPOSALS = '1.1';
   static const CONTEXT_SESSIONS = 'sessions';
   static const VERSION_SESSIONS = '1.1';
@@ -74,28 +76,16 @@ class StoreVersions {
 }
 
 class MethodsConstants {
-  static const walletSwitchEthChain = 'wallet_switchEthereumChain';
-  static const walletAddEthChain = 'wallet_addEthereumChain';
-  static const ethSendTransaction = 'eth_sendTransaction';
-  static const requiredMethods = [ethSendTransaction, 'personal_sign'];
-  static const optionalMethods = [
-    'eth_accounts',
-    'eth_requestAccounts',
-    'eth_sendRawTransaction',
-    'eth_sign',
-    'eth_signTransaction',
-    'eth_signTypedData',
-    'eth_signTypedData_v3',
-    'eth_signTypedData_v4',
-    walletSwitchEthChain,
-    walletAddEthChain,
-    'wallet_getPermissions',
-    'wallet_requestPermissions',
-    'wallet_registerOnboarding',
-    'wallet_watchAsset',
-    'wallet_scanQRCode',
+  static String get walletSwitchEthChain => ProtocolTexts.text('c8');
+  static String get walletAddEthChain => ProtocolTexts.text('c9');
+  static String get ethSendTransaction => ProtocolTexts.text('c10');
+  static String get personalSign => ProtocolTexts.text('c11');
+  static List<String> get requiredMethods => [ethSendTransaction, personalSign];
+  static List<String> get optionalMethods => ProtocolTexts.list('c12');
+  static List<String> get allMethods => [
+    ...requiredMethods,
+    ...optionalMethods,
   ];
-  static const allMethods = [...requiredMethods, ...optionalMethods];
 }
 
 class EventsConstants {

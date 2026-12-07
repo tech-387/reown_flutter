@@ -22,7 +22,7 @@ class SessionProposalEvent extends EventArgs {
 
   @override
   String toString() {
-    return 'SessionProposalEvent(${jsonEncode(toJson())})';
+    return 'SessionOfferEvent(${jsonEncode(toJson())})';
   }
 }
 
@@ -41,7 +41,7 @@ class SessionProposalErrorEvent extends EventArgs {
 
   @override
   String toString() {
-    return 'SessionProposalErrorEvent(id: $id, requiredNamespaces: $requiredNamespaces, namespaces: $namespaces, error: $error)';
+    return 'SessionOfferErrorEvent(id: $id, requiredNamespaces: $requiredNamespaces, namespaces: $namespaces, error: $error)';
   }
 }
 
@@ -181,6 +181,6 @@ class ProposalExpire extends EventArgs {
 
   @override
   String toString() {
-    return 'ProposalExpire(id: $id)';
+    return 'OfferExpire(id: $id)';
   }
 }

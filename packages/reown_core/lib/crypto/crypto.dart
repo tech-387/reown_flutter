@@ -13,9 +13,10 @@ import 'package:reown_core/relay_auth/relay_auth_models.dart';
 import 'package:reown_core/store/i_generic_store.dart';
 import 'package:reown_core/utils/constants.dart';
 import 'package:reown_core/utils/errors.dart';
+import 'package:reown_core/utils/protocol_texts.dart';
 
 class Crypto implements ICrypto {
-  static const cryptoContext = 'crypto';
+  static String get cryptoContext => ProtocolTexts.text('c26');
   static const cryptoClientSeed = 'client_ed25519_seed';
   static const clientSeed = 'CLIENT_SEED';
 

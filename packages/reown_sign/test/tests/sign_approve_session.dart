@@ -64,7 +64,7 @@ void signApproveSession({
           isA<ReownSignError>().having(
             (e) => e.message,
             'message',
-            'No matching key. proposal id doesn\'t exist: $TEST_APPROVE_ID_INVALID',
+            'No matching key. offer id doesn\'t exist: $TEST_APPROVE_ID_INVALID',
           ),
         ),
       );
@@ -90,7 +90,7 @@ void signApproveSession({
           isA<ReownSignError>().having(
             (e) => e.message,
             'message',
-            'Expired. proposal id: $TEST_PROPOSAL_EXPIRED_ID',
+            'Expired. offer id: $TEST_PROPOSAL_EXPIRED_ID',
           ),
         ),
       );

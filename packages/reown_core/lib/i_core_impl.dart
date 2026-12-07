@@ -8,11 +8,12 @@ import 'package:reown_core/pairing/i_expirer.dart';
 import 'package:reown_core/pairing/i_pairing.dart';
 import 'package:reown_core/relay_client/i_relay_client.dart';
 import 'package:reown_core/store/i_store.dart';
+import 'package:reown_core/utils/constants.dart';
 import 'package:reown_core/store/link_mode_store.dart';
 import 'package:reown_core/verify/i_verify.dart';
 
 abstract class IReownCore {
-  final String protocol = 'wc';
+  final String protocol = ReownConstants.CORE_PROTOCOL;
   final String version = '2';
 
   abstract String relayUrl;

@@ -38,7 +38,7 @@ void signPair({
           isA<ReownSignError>().having(
             (e) => e.message,
             'message',
-            'Missing or invalid. URI is not WalletConnect version 2 URI',
+            'Missing or invalid. URI is not a version 2 pairing URI',
           ),
         ),
       );
@@ -53,7 +53,7 @@ void signPair({
           isA<ReownSignError>().having(
             (e) => e.message,
             'message',
-            'Unsupported wc_ method. The following methods are not registered: wc_swag.',
+            'Unsupported method. The following methods are not registered: wc_swag.',
           ),
         ),
       );

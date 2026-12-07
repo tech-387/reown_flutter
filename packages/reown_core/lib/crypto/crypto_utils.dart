@@ -7,7 +7,7 @@ import 'package:cryptography/cryptography.dart' as dc;
 import 'package:flutter/services.dart';
 import 'package:pointycastle/digests/sha256.dart';
 import 'package:pointycastle/key_derivators/hkdf.dart';
-import 'package:pointycastle/pointycastle.dart' show HkdfParameters;
+import 'package:pointycastle/key_derivators/api.dart' show HkdfParameters;
 import 'package:reown_core/crypto/crypto_models.dart';
 import 'package:reown_core/crypto/i_crypto_utils.dart';
 import 'package:reown_core/models/basic_models.dart';

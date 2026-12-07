@@ -4,7 +4,7 @@ import 'package:reown_core/store/i_generic_store.dart';
 import 'package:reown_sign/reown_sign.dart';
 
 abstract class IReownSignClient {
-  final String protocol = 'wc';
+  final String protocol = ReownConstants.CORE_PROTOCOL;
   final int version = 2;
 
   abstract final IReownSign engine;

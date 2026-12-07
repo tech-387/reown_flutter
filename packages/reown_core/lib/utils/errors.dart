@@ -25,7 +25,7 @@ class Errors {
   static const SESSION_SETTLEMENT_FAILED = 'SESSION_SETTLEMENT_FAILED';
   static const NO_SESSION_FOR_TOPIC = 'NO_SESSION_FOR_TOPIC';
   static const REQUEST_EXPIRED_SESSION = 'SESSION_REQUEST_EXPIRED';
-  static const WC_METHOD_UNSUPPORTED = 'WC_METHOD_UNSUPPORTED';
+  static const WC_METHOD_UNSUPPORTED = 'METHOD_UNSUPPORTED';
 
   // AUTH
   static const MALFORMED_RESPONSE_PARAMS = 'MALFORMED_RESPONSE_PARAMS';
@@ -94,7 +94,7 @@ class Errors {
     },
     /* ----- PAIRING (10xxx) ----- */
     WC_METHOD_UNSUPPORTED: {
-      'message': 'Unsupported wc_ method.',
+      'message': 'Unsupported method.',
       'code': 10001,
     },
     /* ----- AUTH VALIDATION (11xxx) ----- */

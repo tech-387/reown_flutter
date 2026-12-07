@@ -9,14 +9,30 @@ import 'package:reown_core/verify/models/jwk.dart';
 import 'package:reown_core/verify/models/verify_context.dart';
 import 'package:reown_core/utils/constants.dart';
 
+/// Checks the signature of a v2 attestation JWT against the verify [key].
+typedef AttestationVerifier = bool Function(String jwt, JWK key);
+
 class Verify implements IVerify {
+  /// Validates v2 attestations. A host that acts as a wallet installs it:
+  ///
+  /// ```dart
+  /// Verify.attestationVerifier = JWTValidator.verifyAttestation;
+  /// ```
+  ///
+  /// Without one a v2 attestation cannot be validated and resolves to null,
+  /// so the verify context of a request is unknown. This class does not
+  /// reference the default implementation itself: that keeps the elliptic
+  /// curve code, and with it the crypto library's list of every algorithm
+  /// name, out of apps that only connect to a wallet.
+  static AttestationVerifier? attestationVerifier;
+
   final IReownCore _core;
   final IHttpClient _httpClient;
   final IVerifyStore _verifyStore;
   JWK? _publicKey;
 
-  static const String _verifyUrl = ReownConstants.VERIFY_SERVER;
-  static const String _verifyUrlV2 = '$_verifyUrl/v2';
+  static String get _verifyUrl => ReownConstants.VERIFY_SERVER;
+  static String get _verifyUrlV2 => '$_verifyUrl/v2';
 
   Verify({
     required IReownCore core,
@@ -207,7 +223,11 @@ extension VerifyV2 on Verify {
   }
 
   VerifyClaims validateAttestation(String attestation, JWK key) {
-    final isValid = JWTValidator.verifyES256JWT(attestation, key.toBytes());
+    final verifier = Verify.attestationVerifier;
+    if (verifier == null) {
+      throw StateError('No attestation verifier is installed');
+    }
+    final isValid = verifier(attestation, key);
     // invalid, expired
     if (isValid) {
       final Map<String, dynamic> claims = JWTValidator.decodeClaimsJWT(

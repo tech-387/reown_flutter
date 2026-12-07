@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:reown_core/relay_client/relay_client_models.dart';
+import 'package:reown_core/utils/protocol_texts.dart';
 import 'package:reown_sign/models/basic_models.dart';
 import 'package:reown_sign/models/cacao_models.dart';
 import 'package:reown_sign/models/session_auth_models.dart';

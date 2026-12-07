@@ -47,7 +47,7 @@ class SignClientTestWrapper implements IReownSign {
 
   static Future<SignClientTestWrapper> createInstance({
     required String projectId,
-    String relayUrl = ReownConstants.DEFAULT_RELAY_URL,
+    String? relayUrl,
     required PairingMetadata metadata,
     bool memoryStore = false,
     LogLevel logLevel = LogLevel.nothing,
@@ -94,7 +94,7 @@ class SignClientTestWrapper implements IReownSign {
     String? pairingTopic,
     List<Relay>? relays,
     List<SessionAuthRequestParams>? authentication,
-    List<List<String>>? methods = ReownSign.DEFAULT_METHODS,
+    List<List<String>>? methods,
     // Not forwarded: IReownSignClient has no publication or request ID.
     RequestPublicationController? publication,
     int? requestId,
